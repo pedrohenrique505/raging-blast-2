@@ -1,0 +1,34 @@
+# Copyrighted game files (never commit!)
+game/
+*.iso
+*.xiso
+*.xex
+*.afs
+*.wmv
+nxeart
+
+# Ghidra projects and caches
+ghidra/
+*.gpr
+*.rep/
+*.lock
+*.lock~
+
+# Build & generated recompilation outputs
+build/
+out/
+generated/
+ppc/
+shaders/compiled/
+.cache/
+compile_commands.json
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+__pycache__/
+*.py[cod]
