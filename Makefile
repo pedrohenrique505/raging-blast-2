@@ -22,13 +22,14 @@ RECOMP_SRCS := $(wildcard $(GEN_DIR)/rb2_recomp.*.cpp)
 RECOMP_OBJS := $(patsubst $(GEN_DIR)/%.cpp,$(OBJ_DIR)/%.o,$(RECOMP_SRCS))
 
 HOST_SRCS   := $(wildcard $(SRC_DIR)/*.cpp)
+HOST_HDRS   := $(wildcard $(SRC_DIR)/*.h)
 HOST_OBJS   := $(patsubst $(SRC_DIR)/%.cpp,$(OBJ_DIR)/host_%.o,$(HOST_SRCS))
 
 SDK_OBJS    := $(OBJ_DIR)/sdk_rex_app.o $(OBJ_DIR)/sdk_windowed_app_main_sdl.o
 INIT_OBJ    := $(OBJ_DIR)/rb2_init.o
 
-PCH_HDR     := $(BUILD_DIR)/rb2_pch_gcc.h
-PCH_GCH     := $(BUILD_DIR)/rb2_pch_gcc.h.gch
+PCH_HDR     := $(GEN_DIR)/rb2_pch.h
+PCH_GCH     := $(GEN_DIR)/rb2_pch.h.gch
 
 .PHONY: all clean
 
@@ -38,18 +39,18 @@ $(OBJ_DIR):
 	@mkdir -p $(OBJ_DIR)
 
 $(PCH_GCH): $(PCH_HDR) | $(OBJ_DIR)
-	@echo "[PCH] rb2_pch_gcc.h"
+	@echo "[PCH] rb2_pch.h"
 	@$(CXX) $(CXXFLAGS) -x c++-header -c $< -o $@
 
 $(OBJ_DIR)/rb2_recomp.%.o: $(GEN_DIR)/rb2_recomp.%.cpp $(PCH_GCH) | $(OBJ_DIR)
 	@echo "[CXX] $(notdir $<)"
-	@$(CXX) $(CXXFLAGS) -include $(PCH_HDR) -c $< -o $@
+	@$(CXX) $(CXXFLAGS) -c $< -o $@
 
 $(INIT_OBJ): $(GEN_DIR)/rb2_init.cpp $(PCH_GCH) | $(OBJ_DIR)
 	@echo "[CXX] rb2_init.cpp"
-	@$(CXX) $(CXXFLAGS) -include $(PCH_HDR) -c $< -o $@
+	@$(CXX) $(CXXFLAGS) -c $< -o $@
 
-$(OBJ_DIR)/host_%.o: $(SRC_DIR)/%.cpp | $(OBJ_DIR)
+$(OBJ_DIR)/host_%.o: $(SRC_DIR)/%.cpp $(HOST_HDRS) | $(OBJ_DIR)
 	@echo "[CXX] src/$(notdir $<)"
 	@$(CXX) $(CXXFLAGS) -c $< -o $@
 

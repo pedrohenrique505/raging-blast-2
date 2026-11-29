@@ -17,3 +17,61 @@ includes = []
 0x8247AD48 = { name = "sub_8247AD48", size = 24 }
 0x822286C0 = { name = "sub_822286C0", size = 0x5B8 }
 0x825EEC78 = { name = "crt_init_825EEC78" }
+
+# Vtable/data-referenced orphan functions and MSVC this-adjustor thunks
+0x821A2210 = { name = "orphan_821A2210", size = 16 }
+0x822AC1D8 = { name = "orphan_822AC1D8", size = 16 }
+0x822AC310 = { name = "orphan_822AC310", size = 16 }
+0x822AC320 = { name = "orphan_822AC320", size = 16 }
+0x822AC330 = { name = "orphan_822AC330", size = 16 }
+0x822AC340 = { name = "orphan_822AC340", size = 16 }
+0x823386F0 = { name = "orphan_823386F0", size = 28 }
+0x82340330 = { name = "orphan_82340330", size = 20 }
+0x8237A950 = { name = "orphan_8237A950", size = 28 }
+0x82382FA8 = { name = "orphan_82382FA8", size = 16 }
+0x823CA768 = { name = "orphan_823CA768", size = 16 }
+0x823CA778 = { name = "orphan_823CA778", size = 24 }
+0x823DA560 = { name = "orphan_823DA560" }
+0x823DE798 = { name = "orphan_823DE798" }
+0x823DFBC8 = { name = "orphan_823DFBC8", size = 8 }
+0x823E2D58 = { name = "orphan_823E2D58", size = 20 }
+0x823E2E70 = { name = "orphan_823E2E70", size = 8 }
+0x823F9908 = { name = "orphan_823F9908", size = 8 }
+0x823FBDC0 = { name = "orphan_823FBDC0", size = 8 }
+0x823FBDC8 = { name = "orphan_823FBDC8", size = 8 }
+0x823FBDD0 = { name = "orphan_823FBDD0", size = 8 }
+0x823FBDE0 = { name = "orphan_823FBDE0", size = 8 }
+0x823FBDE8 = { name = "orphan_823FBDE8", size = 8 }
+0x823FBDF0 = { name = "orphan_823FBDF0", size = 8 }
+0x82402530 = { name = "orphan_82402530", size = 8 }
+0x82402538 = { name = "orphan_82402538", size = 8 }
+0x82402540 = { name = "orphan_82402540", size = 8 }
+0x82402550 = { name = "orphan_82402550", size = 8 }
+0x82402558 = { name = "orphan_82402558", size = 8 }
+0x824027E0 = { name = "orphan_824027E0", size = 8 }
+0x824027E8 = { name = "orphan_824027E8", size = 8 }
+0x824027F8 = { name = "orphan_824027F8", size = 8 }
+0x82402800 = { name = "orphan_82402800", size = 8 }
+0x82402808 = { name = "orphan_82402808", size = 8 }
+0x82402810 = { name = "orphan_82402810", size = 8 }
+0x82402DE8 = { name = "orphan_82402DE8", size = 24 }
+0x82403C30 = { name = "orphan_82403C30", size = 8 }
+0x82404978 = { name = "orphan_82404978", size = 8 }
+0x82404980 = { name = "orphan_82404980", size = 8 }
+0x82407710 = { name = "orphan_82407710" }
+0x824153B8 = { name = "orphan_824153B8", size = 8 }
+0x824C1200 = { name = "orphan_824C1200", size = 12 }
+0x824C8A20 = { name = "orphan_824C8A20", size = 24 }
+0x824C8A38 = { name = "orphan_824C8A38", size = 8 }
+0x824C8A58 = { name = "orphan_824C8A58", size = 8 }
+0x824C8BE8 = { name = "orphan_824C8BE8", size = 32 }
+0x824C8C08 = { name = "orphan_824C8C08", size = 32 }
+0x824C8C28 = { name = "orphan_824C8C28", size = 32 }
+0x824C8C48 = { name = "orphan_824C8C48", size = 32 }
+0x824C8C68 = { name = "orphan_824C8C68", size = 32 }
+0x824C8C88 = { name = "orphan_824C8C88", size = 32 }
+0x824C8CA8 = { name = "orphan_824C8CA8", size = 32 }
+0x824C8CC8 = { name = "orphan_824C8CC8", size = 32 }
+0x824C8CE8 = { name = "orphan_824C8CE8", size = 32 }
+0x824C8D08 = { name = "orphan_824C8D08", size = 32 }
+0x824CFD38 = { name = "orphan_824CFD38", size = 8 }
