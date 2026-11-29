@@ -81,13 +81,46 @@ Then open `ghidra/RagingBlast2.gpr` in Ghidra.
 
 ---
 
+## Build & Run (ReXGlue SDK v0.10.0)
+
+### 1. Download ReXGlue SDK v0.10.0
+
+```bash
+mkdir -p tools/rexglue-dl tools/rexglue
+curl -fSL -o tools/rexglue-dl/rexglue-sdk-0.10.0-linux-amd64.zip \
+  https://github.com/rexglue/rexglue-sdk/releases/download/v0.10.0/rexglue-sdk-0.10.0-linux-amd64.zip
+unzip -q -o tools/rexglue-dl/rexglue-sdk-0.10.0-linux-amd64.zip -d tools/rexglue
+```
+
+### 2. Extract Game Files
+
+```bash
+python3 tools/extract_iso.py "/path/to/Dragon Ball - Raging Blast 2 (USA) (Rev 1).iso" -o game
+```
+
+### 3. Recompile & Build
+
+```bash
+./scripts/build.sh --codegen   # runs rexglue codegen + builds build/rb2/rb2 with -j2
+```
+
+### 4. Run
+
+```bash
+./scripts/run.sh
+```
+
+Keyboard controls are enabled by default (`Enter`/`J`/`Z` = A, `Esc`/`Backspace`/`K`/`X` = B, `P`/`Enter` = Start, `Arrows`/`WASD` = D-pad/Left Stick; pass `--no-mnk_mode` to disable).
+
+---
+
 ## Roadmap
 
 - [x] Project setup, ISO extractor, and Ghidra (`XEXLoaderWV`) environment
-- [ ] Initial binary analysis (entry point, CRT, Xbox 360 kernel imports, `.pdata` function boundaries)
-- [ ] Generate `XenonAnalyse` / `XenonRecomp` configuration and first clean C++ recompilation pass
-- [ ] Minimal native runtime stub (memory, threading, kernel HLE) to reach main loop
-- [ ] Graphics / Xenos shader pipeline and audio/input integration
+- [x] Initial binary analysis (entry point, CRT static initializers, vtable/thunk orphan discovery)
+- [x] Clean ReXGlue v0.10.0 C++ recompilation (`0` unresolved branches) and native Linux GCC build
+- [x] Native Linux boot, logos, title screen, save prompt, and **Main Menu** via Vulkan (`xenos`) + SDL3
+- [ ] In-game battle / Galaxy Mode validation, performance tuning, and input/audio polish
 
 ---
 
