@@ -1,23 +1,23 @@
 # Raging Blast 2 Recomp
 
-An experimental **static recompilation** project porting **Dragon Ball: Raging Blast 2** (Xbox 360) to native PC (Linux / Windows).
+**[WIP]** A **static recompilation** port of **Dragon Ball: Raging Blast 2** (Xbox 360) to **native Linux**.
 
 > [!IMPORTANT]
-> **No copyrighted game assets, binaries, or ISOs are included in this repository.** You must provide your own legally dumped copy of *Dragon Ball: Raging Blast 2* (Xbox 360) to extract the executable and game data.
+> **Anti-Piracy Notice:** This project does **not** support, condone, or encourage piracy in any form, and is **not** intended for running pirated copies of the game. **No copyrighted game assets, binaries, or ISOs are included or distributed here.** You must provide your own legally owned and dumped copy of *Dragon Ball: Raging Blast 2* (Xbox 360) to extract the executable and game data.
 
 ---
 
 ## Overview
 
-Instead of emulating the Xbox 360 CPU at runtime, this project aims to statically recompile the game's PowerPC (Xenon) executable (`default.xex`) into native C++ code and translate its Xbox 360 (Xenos) shaders into modern graphics APIs, paired with a native PC runtime layer.
+Instead of emulating the Xbox 360 CPU at runtime, this project statically recompiles the game's PowerPC (Xenon) executable (`default.xex`) into native C++ code and translates its Xbox 360 (Xenos) shaders into Vulkan-compatible shaders, paired with a native Linux runtime layer.
 
 ### Planned Toolchain & Pipeline
 
-1. **ISO Extraction (`tools/extract_iso.py`)** — Extracts `default.xex` and game archives (`.afs`, `.wmv`) from an Xbox 360 XGD2/XISO dump.
+1. **ISO Extraction (`tools/extract_iso.py`)** — Extracts `default.xex` and game archives (`.afs`, `.wmv`) from a legally dumped Xbox 360 XGD2/XISO image.
 2. **Reverse Engineering (Ghidra + `XEXLoaderWV`)** — Disassembly, symbol recovery, jump-table identification, and kernel/engine analysis.
 3. **CPU Static Recompilation (`XenonRecomp` / `XenonAnalyse`)** — Translates the Xenon PowerPC binary into native C++ source code.
-4. **GPU Shader Recompilation (`XenosRecomp`)** — Translates Xbox 360 Xenos shader microcode into HLSL/SPIR-V for Vulkan / Direct3D 12.
-5. **Native Runtime** — Implements Xbox 360 kernel HLE, memory mapping, threading, audio, input, and graphics presentation for PC.
+4. **GPU Shader Recompilation (`XenosRecomp`)** — Translates Xbox 360 Xenos shader microcode into HLSL/SPIR-V for **Vulkan**.
+5. **Native Linux Runtime** — Implements Xbox 360 kernel HLE, memory mapping, threading, audio, input, and graphics presentation natively on Linux.
 
 ---
 
@@ -91,6 +91,8 @@ Then open `ghidra/RagingBlast2.gpr` in Ghidra.
 
 ---
 
-## Legal
+## Legal & Anti-Piracy
 
-This project is an independent, clean-room reverse engineering and static recompilation effort. It is not affiliated with, endorsed by, or associated with Bandai Namco Entertainment, Spike, Toei Animation, or Microsoft.
+This is an independent, clean-room reverse engineering and static recompilation project built for game preservation and native Linux compatibility. The author does **not** support piracy and this project has no intention of facilitating piracy — it requires a legally owned copy of *Dragon Ball: Raging Blast 2* (Xbox 360).
+
+This project is not affiliated with, endorsed by, or associated with Bandai Namco Entertainment, Spike, Toei Animation, or Microsoft.
