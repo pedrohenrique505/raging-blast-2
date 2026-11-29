@@ -18,10 +18,15 @@ ghidra/
 build/
 out/
 generated/
+project/generated/
 ppc/
 shaders/compiled/
 .cache/
 compile_commands.json
+
+# Downloaded toolchains
+tools/rexglue/
+tools/rexglue-dl/
 
 # IDE / OS
 .vscode/
