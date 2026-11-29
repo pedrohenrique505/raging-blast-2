@@ -64,6 +64,7 @@ $(OBJ_DIR)/sdk_windowed_app_main_sdl.o: $(SHARE_DIR)/windowed_app_main_sdl.cpp |
 $(TARGET): $(HOST_OBJS) $(SDK_OBJS) $(INIT_OBJ) $(RECOMP_OBJS)
 	@echo "[LD]  $(notdir $@)"
 	@$(CXX) $(LDFLAGS) -o $@ $^ $(LDLIBS)
+	@ln -sf $(SDK_DIR)/lib/librexgpu-xenos.so $(BUILD_DIR)/librexgpu-xenos.so
 
 clean:
 	rm -rf $(BUILD_DIR)
