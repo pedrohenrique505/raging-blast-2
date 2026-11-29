@@ -9,3 +9,10 @@ game_root = "../game"
 file_path = "../game/default.xex"
 out_directory_path = "generated/default"
 includes = []
+
+# Functions reached by tail calls (`b`) that ReXGlue's automatic analysis missed.
+# Sizes verified in Ghidra (0x8247B878: 7 insns ending at bctr; 0x8247AD48: 6 insns ending at blr).
+[entrypoint.functions]
+0x8247B878 = { name = "sub_8247B878", size = 28 }
+0x8247AD48 = { name = "sub_8247AD48", size = 24 }
+0x822286C0 = { name = "sub_822286C0", size = 0x5B8 }
