@@ -16,3 +16,4 @@ includes = []
 0x8247B878 = { name = "sub_8247B878", size = 28 }
 0x8247AD48 = { name = "sub_8247AD48", size = 24 }
 0x822286C0 = { name = "sub_822286C0", size = 0x5B8 }
+0x825EEC78 = { name = "crt_init_825EEC78" }
